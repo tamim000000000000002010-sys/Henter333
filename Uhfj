@@ -1,0 +1,19 @@
+
+import json
+
+BOT_NAME = "TAMIM SECURITY BOT"
+
+with open("rules.json", "r", encoding="utf-8") as file:
+    rules = json.load(file)
+
+def check_message(message):
+    bad_words = ["গালি১", "গালি২"]
+    text = message.lower()
+
+    for word in bad_words:
+        if word in text:
+            return "ADMIN_REVIEW"
+
+    return "SAFE"
+
+print(BOT_NAME + " is ready!")
